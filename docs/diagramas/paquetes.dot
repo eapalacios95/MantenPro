@@ -1,0 +1,29 @@
+digraph Paquetes {
+  graph [rankdir=TB, fontname="DejaVu Sans", label="Diagrama de paquetes - hn.uth.poo.mantenpro\n(flecha punteada = dependencia «import»)", labelloc=t, fontsize=16, dpi=170, nodesep=0.5, ranksep=0.6, pad=0.3];
+  node [shape=tab, style=filled, fontname="DejaVu Sans", fontsize=11, margin="0.25,0.12"];
+  edge [style=dashed, arrowhead=vee, fontname="DejaVu Sans", fontsize=8, color="#444444"];
+  subgraph cluster_raiz {
+    label="hn.uth.poo.mantenpro"; fontsize=12; style="rounded"; color="#999999";
+    app [label="app\nMantenProApp", fillcolor="#E8E8E8"];
+    vista [label="vista\nVentanaPrincipal, MarcoInterno,\n6 ventanas internas, 2 diálogos,\nModeloTabla<T>", fillcolor="#EAF2FB"];
+    controlador [label="controlador\n5 controladores, Conversor", fillcolor="#EAF2FB"];
+    servicio [label="servicio\n6 servicios (reglas de negocio)", fillcolor="#FFF8E7"];
+    dao [label="dao\nRepositorio<T,ID>, 6 DAO", fillcolor="#EEF7EE"];
+    integracion [label="integracion\nClienteHttp, ClienteClima,\nClientePublicacion, DTO JSON", fillcolor="#F4EEF9"];
+    conexion [label="conexion\nConexionSQLite, InicializadorBD", fillcolor="#EEF7EE"];
+    modelo [label="modelo\nentidades, Mantenible, enums", fillcolor="#FFF8E7"];
+    excepciones [label="excepciones\nMantenProException + 5", fillcolor="#FBEAEA"];
+  }
+  sqlite [shape=cylinder, label="SQLite\nmantenpro.db", fillcolor="#FFFFFF", style=solid];
+  apis [shape=component, label="APIs REST\nOpen-Meteo · JSONPlaceholder", fillcolor="#FFFFFF", style=solid];
+  { rank=same; modelo; excepciones; }
+  app -> vista; app -> conexion;
+  vista -> controlador; vista -> modelo; vista -> excepciones;
+  controlador -> servicio; controlador -> modelo;
+  servicio -> dao; servicio -> integracion; servicio -> modelo; servicio -> excepciones;
+  dao -> conexion; dao -> modelo; dao -> integracion [label="DTO", fontcolor="#666666"];
+  integracion -> modelo; integracion -> excepciones;
+  conexion -> excepciones;
+  conexion -> sqlite [style=solid, label="JDBC"];
+  integracion -> apis [style=solid, label="HTTPS / JSON"];
+}

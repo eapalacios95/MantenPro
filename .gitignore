@@ -1,0 +1,8 @@
+target/
+*.db
+*.db-journal
+nbproject/private/
+nb-configuration.xml
+.idea/
+*.iml
+.vscode/

@@ -1,0 +1,17 @@
+digraph Arq {
+  graph [rankdir=TB, fontname="DejaVu Sans", label="Arquitectura en capas de MantenPro", labelloc=t, fontsize=16, dpi=170, nodesep=0.4, ranksep=0.45, pad=0.3];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, width=6.2, margin="0.2,0.12"];
+  edge [arrowhead=vee, color="#444444", fontname="DejaVu Sans", fontsize=9];
+  u [label="Usuario (coordinador / técnico)", shape=ellipse, width=3, fillcolor="#FFFFFF"];
+  v [label=<<b>Presentación (vista)</b><br/>Swing MDI: JFrame + JDesktopPane + JInternalFrame, JTable, JComboBox>, fillcolor="#EAF2FB"];
+  c [label=<<b>Controlador</b><br/>Convierte y valida el formato de los datos del formulario>, fillcolor="#EAF2FB"];
+  s [label=<<b>Lógica de negocio (servicio)</b><br/>Reglas de negocio, filtros con streams, cálculo de costos>, fillcolor="#FFF8E7"];
+  d [label=<<b>Acceso a datos (DAO)</b><br/>Repositorio&lt;T, ID&gt;, PreparedStatement, transacciones>, fillcolor="#EEF7EE", width=3.6];
+  i [label=<<b>Integración externa</b><br/>HttpClient + Jackson, control de errores>, fillcolor="#F4EEF9", width=3.6];
+  db [label="SQLite\n(mantenpro.db)", shape=cylinder, fillcolor="#FFFFFF", width=2];
+  api [label="Open-Meteo\nJSONPlaceholder", shape=component, fillcolor="#FFFFFF", width=2];
+  m [label=<<b>Modelo</b> (entidades, Mantenible, enums) y <b>excepciones</b> — usados por todas las capas>, fillcolor="#F2F2F2", width=7.6];
+  u -> v; v -> c; c -> s; s -> d; s -> i; d -> db [label=" JDBC"]; i -> api [label=" HTTPS/JSON"];
+  { rank=same; d; i; } { rank=same; db; api; }
+  db -> m [style=invis]; api -> m [style=invis];
+}

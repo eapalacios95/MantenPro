@@ -1,0 +1,27 @@
+digraph ER {
+  graph [rankdir=LR, fontname="DejaVu Sans", labelloc=t, fontsize=16, label="Diagrama entidad-relación - mantenpro.db\n(notación pata de gallo: ‖ = uno obligatorio, o< = cero o muchos)", dpi=170, nodesep=0.5, ranksep=1.0, pad=0.3, splines=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [color="#444444", arrowsize=1.1, penwidth=1.2, fontname="DejaVu Sans", fontsize=10, fontcolor="#333333"];
+  tecnico [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#2F5D8A" colspan="2"><font color="white"><b>tecnico</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">codigo TEXT</td></tr><tr><td></td><td align="left">nombre TEXT NOT NULL</td></tr><tr><td></td><td align="left">telefono TEXT NOT NULL</td></tr></table>>];
+  estacion [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#2F5D8A" colspan="2"><font color="white"><b>estacion</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">codigo TEXT</td></tr><tr><td></td><td align="left">nombre TEXT</td></tr><tr><td></td><td align="left">latitud REAL (12.9 a 17.5)</td></tr><tr><td></td><td align="left">longitud REAL (−89.4 a −83.1)</td></tr><tr><td></td><td align="left">ciudad TEXT</td></tr><tr><td></td><td align="left">colonia TEXT</td></tr><tr><td></td><td align="left">referencia TEXT</td></tr><tr><td align="left"><b>FK</b></td><td align="left">tecnico_codigo TEXT</td></tr></table>>];
+  equipo [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#2F5D8A" colspan="2"><font color="white"><b>equipo</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">codigo TEXT</td></tr><tr><td></td><td align="left">nombre TEXT</td></tr><tr><td></td><td align="left">marca TEXT</td></tr><tr><td></td><td align="left">tipo TEXT (CHECK)</td></tr><tr><td></td><td align="left">operativo INTEGER (0/1)</td></tr><tr><td></td><td align="left">horas_uso INTEGER</td></tr><tr><td align="left"><b>FK</b></td><td align="left">estacion_codigo TEXT</td></tr><tr><td></td><td align="left">mangueras INTEGER</td></tr><tr><td></td><td align="left">tipo_combustible TEXT</td></tr><tr><td></td><td align="left">presion_psi INTEGER</td></tr><tr><td></td><td align="left">potencia_kw REAL</td></tr></table>>];
+  ticket [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#2F5D8A" colspan="2"><font color="white"><b>ticket</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">numero INTEGER AUTOINCREMENT</td></tr><tr><td align="left"><b>FK</b></td><td align="left">equipo_codigo TEXT</td></tr><tr><td align="left"><b>FK</b></td><td align="left">tecnico_codigo TEXT</td></tr><tr><td></td><td align="left">descripcion TEXT (≥ 10)</td></tr><tr><td></td><td align="left">prioridad TEXT (CHECK)</td></tr><tr><td></td><td align="left">estado TEXT (CHECK)</td></tr><tr><td></td><td align="left">fecha TEXT</td></tr></table>>];
+  registro [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#2F5D8A" colspan="2"><font color="white"><b>registro_atencion</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id INTEGER AUTOINCREMENT</td></tr><tr><td align="left"><b>FK</b></td><td align="left">ticket_numero INTEGER</td></tr><tr><td></td><td align="left">fecha TEXT</td></tr><tr><td></td><td align="left">detalle TEXT</td></tr><tr><td></td><td align="left">horas REAL (&gt; 0)</td></tr><tr><td></td><td align="left">repuestos TEXT</td></tr></table>>];
+  clima [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#6B6B6B" colspan="2"><font color="white"><b>consulta_clima</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id INTEGER</td></tr><tr><td align="left"><b>FK</b></td><td align="left">estacion_codigo TEXT</td></tr><tr><td></td><td align="left">fecha_consulta TEXT</td></tr><tr><td></td><td align="left">hora_api TEXT</td></tr><tr><td></td><td align="left">temperatura REAL</td></tr><tr><td></td><td align="left">precipitacion REAL</td></tr></table>>];
+  pub [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#6B6B6B" colspan="2"><font color="white"><b>publicacion_informe</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">id INTEGER</td></tr><tr><td align="left"><b>FK</b></td><td align="left">ticket_numero INTEGER</td></tr><tr><td></td><td align="left">metodo TEXT</td></tr><tr><td></td><td align="left">codigo_http INTEGER</td></tr><tr><td></td><td align="left">id_remoto INTEGER</td></tr><tr><td></td><td align="left">fecha TEXT</td></tr></table>>];
+  // crow's foot: lado "uno" = tee, lado "muchos" = crow
+  tecnico -> estacion [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="responsable de"];
+  estacion -> equipo [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="tiene"];
+  equipo -> ticket [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="genera"];
+  tecnico -> ticket [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="atiende"];
+  ticket -> registro [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="registra"];
+  estacion -> clima [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="consulta"];
+  ticket -> pub [dir=both, arrowtail=teetee, arrowhead=crowodot, xlabel="publica"];
+}

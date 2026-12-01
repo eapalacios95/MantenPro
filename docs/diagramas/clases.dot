@@ -1,0 +1,91 @@
+digraph Clases {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, nodesep=0.35, ranksep=0.55, label="Diagrama de clases - paquete hn.uth.poo.mantenpro.modelo", labelloc=t, fontsize=16, pad=0.3, dpi=170, splines=ortho];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#333333"];
+
+  Mantenible [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FB">
+    <tr><td><i>«interface»</i></td></tr><tr><td><b>Mantenible</b></td></tr>
+    <tr><td border="1" sides="T" align="left">+ calcularCostoMantenimiento(): double<br align="left"/>+ detalleCosto(): String<br align="left"/></td></tr></table>>];
+
+  Equipo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF8E7">
+    <tr><td><b><i>Equipo</i></b><br/><font point-size="9">{abstract}</font></td></tr>
+    <tr><td border="1" sides="T" align="left">- codigo: String<br align="left"/>- nombre: String<br align="left"/>- marca: String<br align="left"/>- operativo: boolean<br align="left"/>- horasUso: int<br align="left"/>- estacion: Estacion<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ <i>getTipo(): TipoEquipo</i><br align="left"/>+ <i>calcularCostoMantenimiento(): double</i><br align="left"/>+ marcarFueraDeServicio(): void<br align="left"/>+ marcarOperativo(): void<br align="left"/># factorDesgaste(): double<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+
+  Bomba [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF8E7">
+    <tr><td><b>BombaCombustible</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- numeroMangueras: int<br align="left"/>- tipoCombustible: String<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ getTipo(): TipoEquipo<br align="left"/>+ calcularCostoMantenimiento(): double<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+  Compresor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF8E7">
+    <tr><td><b>Compresor</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- presionMaximaPsi: int<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ getTipo(): TipoEquipo<br align="left"/>+ calcularCostoMantenimiento(): double<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+  Generador [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF8E7">
+    <tr><td><b>GeneradorElectrico</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- potenciaKw: double<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ getTipo(): TipoEquipo<br align="left"/>+ calcularCostoMantenimiento(): double<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+
+  Estacion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EEF7EE">
+    <tr><td><b>Estacion</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- codigo: String<br align="left"/>- nombre: String<br align="left"/>- latitud: double<br align="left"/>- longitud: double<br align="left"/>- direccion: Direccion<br align="left"/>- tecnico: Tecnico<br align="left"/>- equipos: List&lt;Equipo&gt;<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ cambiarDireccion(ciudad, colonia, ref): void<br align="left"/>+ agregarEquipo(e: Equipo): void<br align="left"/>+ quitarEquipo(e: Equipo): void<br align="left"/>+ getEquipos(): List&lt;Equipo&gt;<br align="left"/></td></tr></table>>];
+
+  Direccion [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EEF7EE">
+    <tr><td><b>Direccion</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- ciudad: String<br align="left"/>- colonia: String<br align="left"/>- referencia: String<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">~ Direccion(ciudad, colonia, ref)<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+
+  Tecnico [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EEF7EE">
+    <tr><td><b>Tecnico</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- codigo: String<br align="left"/>- nombre: String<br align="left"/>- telefono: String<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ setNombre(n: String): void<br align="left"/>+ setTelefono(t: String): void<br align="left"/>+ toString(): String<br align="left"/></td></tr></table>>];
+
+  Ticket [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4EEF9">
+    <tr><td><b>Ticket</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- numero: int<br align="left"/>- equipo: Equipo<br align="left"/>- tecnico: Tecnico<br align="left"/>- descripcion: String<br align="left"/>- prioridad: Prioridad<br align="left"/>- estado: EstadoTicket<br align="left"/>- fecha: LocalDateTime<br align="left"/>- atenciones: List&lt;RegistroAtencion&gt;<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ iniciarAtencion(): void<br align="left"/>+ registrarAtencion(...): RegistroAtencion<br align="left"/>+ cerrar(detalle, horas, repuestos): RegistroAtencion<br align="left"/>+ verificarTransicion(destino): void<br align="left"/>+ getCosto(): double<br align="left"/>+ getHorasTotales(): double<br align="left"/></td></tr></table>>];
+
+  Registro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F4EEF9">
+    <tr><td><b>RegistroAtencion</b></td></tr>
+    <tr><td border="1" sides="T" align="left">- fecha: LocalDate<br align="left"/>- detalle: String<br align="left"/>- horas: double<br align="left"/>- repuestos: String<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ toString(): String<br align="left"/></td></tr></table>>];
+
+  EstadoTicket [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><i>«enumeration»</i><br/><b>EstadoTicket</b></td></tr>
+    <tr><td border="1" sides="T" align="left">ABIERTO<br align="left"/>EN_PROCESO<br align="left"/>CERRADO<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">+ puedeCambiarA(e): boolean<br align="left"/></td></tr></table>>];
+  Prioridad [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><i>«enumeration»</i><br/><b>Prioridad</b></td></tr>
+    <tr><td border="1" sides="T" align="left">BAJA<br align="left"/>MEDIA<br align="left"/>ALTA<br align="left"/></td></tr></table>>];
+  TipoEquipo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><i>«enumeration»</i><br/><b>TipoEquipo</b></td></tr>
+    <tr><td border="1" sides="T" align="left">BOMBA_COMBUSTIBLE (1,800)<br align="left"/>COMPRESOR (2,500)<br align="left"/>GENERADOR_ELECTRICO (3,200)<br align="left"/></td></tr>
+    <tr><td border="1" sides="T" align="left">- costoBase: double<br align="left"/></td></tr></table>>];
+
+  { rank=same; Mantenible; Tecnico; EstadoTicket; Prioridad; }
+  { rank=same; Estacion; Ticket; }
+  { rank=same; Equipo; Direccion; Registro; }
+  { rank=same; Bomba; Compresor; Generador; TipoEquipo; }
+  Mantenible -> Estacion [style=invis];
+  Tecnico -> Ticket [style=invis];
+
+  // realizacion e herencia
+  Equipo -> Mantenible [arrowhead=onormal, style=dashed, arrowsize=1.3];
+  Bomba -> Equipo [arrowhead=onormal, arrowsize=1.3];
+  Compresor -> Equipo [arrowhead=onormal, arrowsize=1.3];
+  Generador -> Equipo [arrowhead=onormal, arrowsize=1.3];
+
+  // composicion
+  Estacion -> Direccion [dir=both, arrowtail=diamond, arrowhead=none, arrowsize=1.3, headlabel="1", taillabel="1", xlabel="composición"];
+  Ticket -> Registro [dir=both, arrowtail=diamond, arrowhead=none, arrowsize=1.3, headlabel="0..*", taillabel="1", xlabel="composición"];
+  // agregacion
+  Estacion -> Equipo [dir=both, arrowtail=odiamond, arrowhead=none, arrowsize=1.3, headlabel="0..*", taillabel="1", xlabel="agregación"];
+  // asociaciones
+  Estacion -> Tecnico [arrowhead=vee, headlabel="1", taillabel="0..*", xlabel="responsable"];
+  Ticket -> Tecnico [arrowhead=vee, headlabel="1", taillabel="0..*", xlabel="asignado a"];
+  Ticket -> Equipo [arrowhead=vee, headlabel="1", taillabel="0..*", xlabel="reporta falla de"];
+  // dependencias de enums
+  Ticket -> EstadoTicket [style=dashed, arrowhead=vee];
+  Ticket -> Prioridad [style=dashed, arrowhead=vee];
+  Equipo -> TipoEquipo [style=dashed, arrowhead=vee];
+}
